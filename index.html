@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The ROD Edition | Coming Soon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        
+:root {
+    --royal-green: #0A1F13; /* Darker, more premium forest green */
+    --emerald-glow: rgba(46, 77, 57, 0.4); 
+    --gold-main: #D4AF37;
+    --cream: #FDFBF7;
+}
+        body {
+    margin: 0;
+    /* Deep Royal Green */
+    background-color: #0A1F13; 
+    /* This adds a soft 'Golden Hour' glow from the center */
+    background-image: radial-gradient(circle at center, rgba(46, 77, 57, 0.4) 0%, transparent 80%);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* This adds the 'Premium Paper' texture overlay */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/black-paper.png');
+    opacity: 0.2;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Ensure your container sits ABOVE the texture */
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 60px;
+    background: rgba(10, 31, 19, 0.8); /* Semi-transparent dark green */
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--gold-main);
+    /* Classic Indian Gold-lined frame effect */
+    outline: 1px solid var(--gold-main);
+    outline-offset: -15px;
+}
+ container {
+    max-width: 800px;
+    padding: 60px;
+    background: rgba(10, 31, 19, 0.85); /* Slightly more solid for readability */
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--gold-main);
+    
+    /* This creates the inner royal frame */
+    outline: 1px solid var(--gold-main);
+    outline-offset: -15px; 
+    
+    position: relative;
+    z-index: 2;
+}
+.seal-container {
+    margin-top: 50px; /* Pushes the seal below the email box */
+    display: flex;
+    justify-content: center;
+}
+
+.gold-seal {
+    width: 100px;
+    height: 100px;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    box-shadow: 
+        0 10px 20px rgba(0,0,0,0.4),
+        inset 0 0 10px rgba(255,255,255,0.5);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.seal-inner {
+    width: 85px;
+    height: 85px;
+    border: 1px dashed rgba(60, 42, 33, 0.4); /* Subtle brown ring */
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.55rem;
+    color: var(--deep-brown);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.seal-inner b {
+    font-size: 1.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    display: block;
+    margin: 2px 0;
+}
+        .logo {
+            width: 120px; /* Adjust based on your logo size */
+            margin-bottom: 20px;
+        }
+.logo-text-wrapper {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-seal {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--gold-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    color: var(--gold-main);
+    margin-bottom: 10px;
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.brand-name {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    font-weight: 500;
+    color: var(--cream);
+}
+        .tagline {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: #D4AF37;
+            font-size: 0.7rem;
+            margin-bottom: 10px;
+        }
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem;
+    margin: 20px 0;
+    /* Expanding the gradient to allow for movement */
+    background: linear-gradient(to right, #BF953F 20%, #FCF6BA 40%, #B38728 60%, #FCF6BA 80%, #BF953F 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+    animation: shine 4s linear infinite; /* This triggers the shimmer */
+    text-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+}
+
+/* The Shine Animation */
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+         
+
+        .description {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #C5D1C9;
+        }
+
+        /* Email Signup Section */
+        .signup-box {
+            margin-top: 30px;
+            .signup-box {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Space between input and button */
+}
+
+input[type="email"] {
+    background: rgba(255, 255, 255, 0.05); /* Slight box feel */
+    border: none;
+    border-bottom: 2px solid var(--gold-main);
+    padding: 12px;
+    width: 280px;
+    color: var(--cream);
+    outline: none;
+}
+        }
+
+        input[type="email"] {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #D4AF37;
+            padding: 10px;
+            width: 250px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+        }
+
+       
+ button {
+    background: var(--gold-gradient);
+    color: #21a75b; /* Dark green text for maximum legibility */
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 12px 35px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    filter: brightness(1.2); /* Makes it glow on hover */
+}
+
+        .charity-note {
+            margin-top: 40px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo-text-wrapper">
+    <div class="logo-seal">ROD</div>
+    <div class="brand-name">THE ROD EDITION</div>
+    <div class="seal-container">
+    <div class="gold-seal">
+        <span class="seal-inner">AUTHENTIC<br><b>ROD</b><br>BLEND</span>
+    </div>
+</div>
+</div>
+        <span class="tagline">View The ROD Edition</span>
+        <h1>Coming Soon</h1>
+        
+        <p class="description">
+            A Premium Instant Charity Remix. Inspired by the heart of the Indian household, refined for the royal palate.
+        </p>
+
+        <div class="signup-box">
+            <input type="email" placeholder="Enter your email for an invite...">
+            <button type="submit">Notify Me</button>
+        </div>
+
+        <p class="charity-note">Every sip supports our charity initiative inspired by ROD.</p>
+    </div>
+
+</body>
+</html>
